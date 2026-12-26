@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="Practice exam-style questions, track your progress, and make your next score your best one yet.">
+  <title>Prep Plus — your prep era starts here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fffdf7;
+      --ink: #18181b;
+      --muted: #65636c;
+      --line: #e8e5dc;
+      --violet: #7065ed;
+      --lime: #c7f36b;
+      --yellow: #fde66d;
+      --pink: #ff8296;
+      --blue: #c9e6ff;
+      --shadow: 5px 5px 0 var(--ink);
+      --font: "DM Sans", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .top-note { background: var(--ink); color: white; text-align: center; padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+    .top-note span { color: var(--lime); }
+    .nav-shell { position: sticky; z-index: 20; top: 12px; margin: 14px auto 0; width: min(1120px, calc(100% - 32px)); }
+    .nav { min-height: 66px; padding: 0 17px 0 21px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 2px solid var(--ink); border-radius: 999px; background: rgba(255,253,247,.94); box-shadow: 3px 3px 0 var(--ink); backdrop-filter: blur(12px); }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--display); font-size: 21px; font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 10px; background: var(--violet); color: white; font-size: 17px; transform: rotate(-7deg); }
+    .brand em { color: var(--violet); font-style: normal; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 700; }
+    .nav-links a, .footer-links a { transition: color .18s ease; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--violet); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 2px solid var(--ink); border-radius: 14px; background: white; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .16s ease, box-shadow .16s ease, background .16s ease; }
+    .btn:hover { transform: translate(3px,3px); box-shadow: 0 0 0 var(--ink); }
+    .btn-dark { background: var(--ink); color: white; box-shadow: 3px 3px 0 #9c92ff; }
+    .btn-dark:hover { box-shadow: 0 0 0 #9c92ff; }
+    .btn-lime { background: var(--lime); }
+    .btn-violet { background: var(--violet); color: white; }
+    .btn-small { padding: 10px 15px; border-radius: 13px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 2px solid var(--ink); border-radius: 50%; background: white; font-size: 20px; cursor: pointer; }
+
+    .hero { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 60px; padding: 78px 0 70px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1.5px solid var(--ink); border-radius: 999px; background: white; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .eyebrow .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #75c843; box-shadow: 0 0 0 3px #75c8432c; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 610px; margin: 18px 0 17px; font: 700 clamp(46px,6.4vw,76px)/.98 var(--display); letter-spacing: -5px; }
+    h1 .underline { position: relative; z-index: 0; white-space: nowrap; }
+    h1 .underline::after { position: absolute; z-index: -1; content: ""; height: 17px; left: 0; right: 2px; bottom: 3px; border-radius: 9px; background: var(--lime); transform: rotate(-1.5deg); }
+    .hero-copy { max-width: 460px; margin-bottom: 25px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-footnote { margin: 17px 0 0; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .hero-footnote strong { color: var(--ink); }
+    .hero-art { position: relative; min-height: 420px; display: grid; place-items: center; }
+    .art-halo { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: #eeebff; }
+    .score-card { position: absolute; top: 65px; left: 27px; width: 235px; padding: 19px; border: 2px solid var(--ink); border-radius: 22px; background: white; box-shadow: 7px 7px 0 var(--ink); transform: rotate(-5deg); }
+    .score-head { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .score-avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); font-size: 15px; }
+    .score-value { margin: 14px 0 3px; font: 700 48px/.95 var(--display); letter-spacing: -3px; }
+    .score-value small { color: #77727c; font-size: 18px; letter-spacing: 0; }
+    .score-gain { color: #4f9d24; font-size: 11px; font-weight: 800; }
+    .score-bars { display: flex; align-items: end; gap: 7px; height: 55px; margin-top: 18px; padding-bottom: 2px; border-bottom: 1px solid #e8e5dc; }
+    .score-bars i { flex: 1; border-radius: 5px 5px 0 0; background: #d7d2ff; }
+    .score-bars i:nth-child(1) { height: 34%; }.score-bars i:nth-child(2) { height: 55%; }.score-bars i:nth-child(3) { height: 45%; }.score-bars i:nth-child(4) { height: 72%; }.score-bars i:nth-child(5) { height: 63%; }.score-bars i:nth-child(6) { height: 87%; background: var(--violet); }
+    .streak-card { position: absolute; z-index: 2; top: 44px; right: 15px; padding: 13px 17px; border: 2px solid var(--ink); border-radius: 15px; background: var(--lime); box-shadow: 4px 4px 0 var(--ink); font-size: 12px; font-weight: 800; transform: rotate(7deg); }
+    .streak-card strong { display: block; font: 700 18px var(--display); }
+    .graph-card { position: absolute; right: 20px; bottom: 50px; width: 221px; padding: 17px; border: 2px solid var(--ink); border-radius: 20px; background: var(--yellow); box-shadow: 5px 5px 0 var(--ink); transform: rotate(4deg); }
+    .graph-title { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; }
+    .graph-title span { padding: 3px 7px; border-radius: 99px; background: white; font-size: 9px; }
+    .graph { display: block; width: 100%; height: 68px; margin-top: 9px; overflow: visible; }
+    .graph path { fill: none; stroke: var(--violet); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .graph circle { fill: white; stroke: var(--ink); stroke-width: 2; }
+    .sticker { position: absolute; z-index: 3; left: 18px; bottom: 56px; padding: 9px 13px; border: 2px solid var(--ink); border-radius: 999px; background: var(--pink); font-size: 10px; font-weight: 900; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-8deg); }
+    .spark { position: absolute; color: var(--violet); font-size: 26px; font-weight: 900; }
+    .spark-one { top: 90px; left: 0; transform: rotate(-12deg); }.spark-two { right: 2px; bottom: 145px; color: #ed8a38; font-size: 32px; }
+
+    .proof-strip { border-block: 1px solid var(--line); padding: 20px 0; }
+    .proof-inner { display: flex; justify-content: center; align-items: center; gap: 46px; flex-wrap: wrap; }
+    .proof-item { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800; }
+    .proof-item span { font-size: 19px; }
+    .section { padding: 90px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 29px; }
+    .kicker { margin-bottom: 10px; color: #5e55d3; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .11em; }
+    h2 { margin-bottom: 0; font: 700 clamp(34px,4vw,49px)/1.07 var(--display); letter-spacing: -2.6px; }
+    .section-sub { max-width: 370px; margin-bottom: 3px; color: var(--muted); font-size: 13px; }
+    .filter-area { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill { padding: 9px 14px; border: 1.5px solid var(--ink); border-radius: 99px; background: white; font-size: 11px; font-weight: 800; cursor: pointer; transition: .18s ease; }
+    .filter-pill:hover { transform: translateY(-2px); }
+    .filter-pill.active { background: var(--ink); color: white; }
+    .year-select { padding: 9px 14px; border: 1.5px solid var(--ink); border-radius: 99px; background: white; font: 700 11px var(--font); cursor: pointer; }
+    .paper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .paper-card { position: relative; min-height: 224px; padding: 20px; border: 2px solid var(--ink); border-radius: 22px; background: white; box-shadow: 4px 4px 0 var(--ink); transition: transform .18s ease, box-shadow .18s ease; }
+    .paper-card:hover { transform: translate(4px,4px); box-shadow: 0 0 0 var(--ink); }
+    .paper-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .exam-icon { width: 39px; height: 39px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 13px; background: var(--blue); font-size: 19px; }
+    .paper-badge { padding: 5px 9px; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--lime); font-size: 9px; font-weight: 900; }
+    .paper-badge.pro { background: var(--yellow); }
+    .paper-card h3 { margin-bottom: 4px; font: 700 18px var(--display); letter-spacing: -.5px; }
+    .paper-subtitle { margin-bottom: 17px; color: var(--muted); font-size: 11px; }
+    .paper-meta { display: flex; gap: 12px; color: #55525b; font-size: 10px; font-weight: 700; }
+    .paper-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; margin-top: 15px; }
+    .difficulty { padding: 4px 8px; border-radius: 99px; background: #f3f0ff; color: #5349c4; font-size: 9px; font-weight: 800; }
+    .solve-link { border: 0; background: none; font-size: 11px; font-weight: 900; cursor: pointer; }
+    .solve-link:hover { color: var(--violet); }
+    .no-results { grid-column: 1/-1; padding: 35px; border: 2px dashed #bbb5ac; border-radius: 20px; color: var(--muted); text-align: center; }
+    .center-cta { margin-top: 28px; text-align: center; }
+    .practice-dialog { width: min(680px,calc(100% - 28px)); max-height: min(92vh,820px); padding: 0; overflow: auto; border: 2px solid var(--ink); border-radius: 25px; background: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+    .practice-dialog::backdrop { background: #18181b99; backdrop-filter: blur(3px); }
+    .practice-content { padding: 24px; }
+    .practice-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .practice-head h2 { font-size: 27px; letter-spacing: -1.3px; }
+    .practice-head p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    .practice-progress { height: 9px; margin: 22px 0 20px; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 99px; background: white; }
+    .practice-progress i { display: block; width: 0; height: 100%; background: var(--lime); transition: width .2s ease; }
+    .question-number { color: #5e55d3; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .practice-question { margin: 9px 0 18px; font: 700 21px/1.35 var(--display); letter-spacing: -.5px; }
+    .answer-options { display: grid; gap: 9px; }
+    .answer-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid #cbc8c0; border-radius: 13px; background: white; font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s ease; }
+    .answer-option:has(input:checked) { border: 2px solid var(--ink); background: #f0edff; box-shadow: 2px 2px 0 var(--ink); }
+    .answer-option input { accent-color: var(--violet); }
+    .practice-controls { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 20px; }
+    .practice-controls .btn { padding: 10px 14px; }
+    .question-count { color: var(--muted); font-size: 10px; font-weight: 800; }
+    .quiz-feedback { min-height: 16px; margin: 9px 0 0; color: #a53d4e; font-size: 10px; font-weight: 700; }
+    .result-score { margin: 20px 0 16px; padding: 18px; border: 1.5px solid var(--ink); border-radius: 17px; background: var(--lime); text-align: center; }
+    .result-score strong { display: block; font: 700 43px/1 var(--display); letter-spacing: -2px; }
+    .result-score span { font-size: 10px; font-weight: 800; }
+    .result-review { display: grid; gap: 9px; max-height: 43vh; overflow: auto; }
+    .review-item { padding: 12px; border: 1.5px solid var(--line); border-radius: 13px; background: white; }
+    .review-item strong { display: block; margin-bottom: 5px; font-size: 11px; }
+    .review-item p { margin: 0; color: var(--muted); font-size: 10px; }
+    .review-item.correct { border-color: #83b94a; background: #f6ffe9; }
+    .review-item.incorrect { border-color: #e998a6; background: #fff3f5; }
+    .result-actions { display: flex; gap: 9px; margin-top: 15px; }
+    .result-actions .btn { flex: 1; }
+
+    .progress-section { background: #f4f2ff; border-block: 1px solid #e5e0ff; }
+    .progress-layout { display: grid; grid-template-columns: .75fr 1.25fr; align-items: center; gap: 60px; }
+    .progress-copy p { max-width: 350px; margin: 15px 0 22px; color: var(--muted); font-size: 14px; }
+    .dash { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; border: 2px solid var(--ink); border-radius: 25px; background: white; box-shadow: 7px 7px 0 var(--ink); }
+    .dash-card { padding: 15px; border: 1.5px solid var(--ink); border-radius: 17px; background: #fffdf7; }
+    .dash-card.dark { background: var(--ink); color: white; }
+    .dash-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+    .dark .dash-label { color: #c8c4d2; }
+    .dash-num { margin: 8px 0 2px; font: 700 31px/.95 var(--display); letter-spacing: -1.5px; }
+    .dash-note { font-size: 9px; color: var(--muted); }
+    .dark .dash-note { color: #d1ced8; }
+    .mini-streak { display: inline-flex; gap: 5px; align-items: center; padding: 5px 8px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 9px; font-weight: 900; }
+    .meter-line { display: flex; justify-content: space-between; margin: 13px 0 7px; font-size: 10px; font-weight: 800; }
+    .meter { height: 9px; overflow: hidden; border: 1px solid var(--ink); border-radius: 99px; background: white; }
+    .meter i { display: block; height: 100%; border-right: 1px solid var(--ink); border-radius: inherit; background: var(--violet); animation: grow 1.15s ease-out both; transform-origin: left; }
+    .meter.lime i { background: #a6dd50; }
+    @keyframes grow { from { width: 0!important; } }
+    .subject-list { display: grid; gap: 9px; margin-top: 12px; }
+    .subject-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; }
+    .subject-status { padding: 3px 7px; border-radius: 99px; background: var(--lime); font-size: 8px; font-weight: 900; }
+    .subject-status.weak { background: var(--pink); }
+    .test-row { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-top: 1px solid #e5e2dc; }
+    .test-icon { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; background: var(--yellow); font-size: 13px; }
+    .test-name { flex: 1; font-size: 9px; font-weight: 800; }
+    .test-name small { display: block; color: var(--muted); font-size: 8px; font-weight: 500; }
+    .test-score { padding: 4px 7px; border-radius: 99px; background: var(--lime); font-size: 9px; font-weight: 900; white-space: nowrap; }
+
+    .pricing-head { text-align: center; }
+    .pricing-head .section-sub { margin: 13px auto 0; }
+    .billing-toggle { display: inline-flex; align-items: center; gap: 3px; margin: 22px auto 30px; padding: 4px; border: 1.5px solid var(--ink); border-radius: 99px; background: white; }
+    .billing-toggle button { padding: 8px 13px; border: 0; border-radius: 99px; background: transparent; font-size: 10px; font-weight: 800; cursor: pointer; }
+    .billing-toggle button.active { background: var(--ink); color: white; }
+    .save-tag { margin-left: 4px; color: #4d8c20; font-size: 9px; }
+    .price-grid { display: grid; grid-template-columns: repeat(3,1fr); align-items: stretch; gap: 16px; }
+    .price-card { position: relative; padding: 24px; border: 2px solid var(--ink); border-radius: 23px; background: white; box-shadow: 4px 4px 0 var(--ink); }
+    .price-card.featured { background: var(--lime); transform: translateY(-8px); box-shadow: 6px 6px 0 var(--ink); }
+    .best-sticker { position: absolute; top: -15px; right: 17px; padding: 6px 11px; border: 2px solid var(--ink); border-radius: 99px; background: var(--pink); font-size: 9px; font-weight: 900; transform: rotate(5deg); }
+    .plan-label { margin-bottom: 6px; font: 700 18px var(--display); }
+    .plan-desc { min-height: 39px; margin-bottom: 18px; color: #5f5b62; font-size: 11px; }
+    .price { margin-bottom: 4px; font: 700 39px/1 var(--display); letter-spacing: -2px; }
+    .price small { font: 700 12px var(--font); letter-spacing: 0; }
+    .price-note { min-height: 18px; color: #5f5b62; font-size: 9px; }
+    .plan-rule { height: 1px; margin: 18px 0; background: #18181b36; }
+    .plan-features { display: grid; gap: 11px; min-height: 115px; padding: 0; margin: 0 0 20px; list-style: none; font-size: 11px; font-weight: 700; }
+    .plan-features li::before { content: "✓"; margin-right: 8px; font-weight: 900; }
+    .price-card .btn { width: 100%; }
+    .pricing-note { margin: 23px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
+    .cta-band { padding: 30px 0 80px; }
+    .cta-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 25px; overflow: hidden; padding: 31px 37px; border: 2px solid var(--ink); border-radius: 25px; background: var(--violet); color: white; box-shadow: 6px 6px 0 var(--ink); }
+    .cta-inner::after { position: absolute; right: 190px; bottom: -100px; width: 240px; height: 240px; border: 1px solid #ffffff36; border-radius: 50%; content: ""; box-shadow: 0 0 0 30px #ffffff12, 0 0 0 60px #ffffff0b; }
+    .cta-inner h2 { position: relative; z-index: 1; max-width: 490px; font-size: clamp(26px,3vw,37px); letter-spacing: -1.6px; }
+    .cta-inner .btn { position: relative; z-index: 1; flex-shrink: 0; }
+    footer { padding: 42px 0 24px; border-top: 2px solid var(--ink); background: #f1efe8; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 35px; padding-bottom: 35px; }
+    .footer-brand p { max-width: 230px; margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .footer-title { margin-bottom: 12px; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 8px; color: #55525b; font-size: 11px; font-weight: 600; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid #d6d3cb; color: var(--muted); font-size: 10px; }
+    .payment-dialog { width: min(510px,calc(100% - 28px)); max-height: min(90vh,760px); padding: 0; overflow: auto; border: 2px solid var(--ink); border-radius: 25px; background: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+    .payment-dialog::backdrop { background: #18181b99; backdrop-filter: blur(3px); }
+    .payment-content { padding: 24px; }
+    .payment-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .payment-head h2 { font-size: 28px; letter-spacing: -1.3px; }
+    .payment-head p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .dialog-close { width: 36px; height: 36px; flex: 0 0 auto; border: 1.5px solid var(--ink); border-radius: 50%; background: white; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .checkout-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0; padding: 13px 15px; border: 1.5px solid var(--ink); border-radius: 15px; background: var(--lime); font-size: 12px; font-weight: 800; }
+    .checkout-summary strong { font-family: var(--display); font-size: 15px; }
+    .payment-label { margin: 0 0 10px; font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .payment-option { display: flex; align-items: center; gap: 9px; min-height: 53px; padding: 10px; border: 1.5px solid #cbc8c0; border-radius: 13px; background: white; font-size: 11px; font-weight: 800; cursor: pointer; transition: .15s ease; }
+    .payment-option:has(input:checked) { border: 2px solid var(--ink); background: #f0edff; box-shadow: 2px 2px 0 var(--ink); }
+    .payment-option input { accent-color: var(--violet); }
+    .payment-option span { font-size: 17px; }
+    .payment-detail { min-height: 92px; margin-top: 13px; padding: 14px; border: 1.5px solid var(--ink); border-radius: 15px; background: white; }
+    .payment-detail strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .payment-detail p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .payment-detail .payment-brands { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .payment-brands span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 99px; background: #faf9f5; font-size: 9px; font-weight: 800; }
+    .payment-warning { margin: 13px 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .payment-continue { width: 100%; }
+    .payment-feedback { min-height: 18px; margin: 10px 0 0; color: #3e7420; font-size: 10px; font-weight: 800; text-align: center; }
+    .account-btn { padding: 9px 13px; border: 1.5px solid var(--ink); border-radius: 99px; background: white; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .account-dialog { width: min(520px,calc(100% - 28px)); max-height: min(90vh,760px); padding: 0; overflow: auto; border: 2px solid var(--ink); border-radius: 25px; background: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+    .account-dialog::backdrop { background: #18181b99; backdrop-filter: blur(3px); }
+    .account-content { padding: 24px; }
+    .account-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .account-head h2 { font-size: 27px; letter-spacing: -1.3px; }
+    .account-head p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    .account-tabs { display: flex; gap: 8px; margin: 20px 0 14px; padding: 4px; border: 1.5px solid var(--ink); border-radius: 99px; background: white; }
+    .account-tabs button { flex: 1; padding: 8px; border: 0; border-radius: 99px; background: transparent; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .account-tabs button.active { background: var(--ink); color: white; }
+    .oauth-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 17px; }
+    .oauth-button { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 43px; padding: 9px; border: 1.5px solid var(--ink); border-radius: 12px; background: white; font-size: 10px; font-weight: 800; cursor: pointer; transition: .15s ease; }
+    .oauth-button:hover { background: #f0edff; transform: translateY(-1px); }
+    .oauth-icon { font: 800 15px var(--display); }
+    .oauth-divider { display: flex; align-items: center; gap: 10px; margin: 15px 0 0; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .oauth-divider::before, .oauth-divider::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+    .account-form { display: grid; gap: 11px; margin-top: 16px; }
+    .account-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .account-field { display: grid; gap: 5px; font-size: 10px; font-weight: 800; }
+    .account-field.full { grid-column: 1/-1; }
+    .account-field input, .account-field select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1.5px solid #bcb8af; border-radius: 11px; background: white; color: var(--ink); font: 500 12px var(--font); }
+    .account-field input:focus, .account-field select:focus { outline: 2px solid var(--violet); outline-offset: 1px; }
+    .account-notice { margin: 13px 0 0; padding: 10px 12px; border-radius: 11px; background: #f0edff; color: #49428b; font-size: 10px; line-height: 1.5; }
+    .account-feedback { min-height: 17px; margin: 0; color: #a53d4e; font-size: 10px; font-weight: 700; }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 20px 0; }
+    .profile-item { min-width: 0; padding: 12px; border: 1.5px solid var(--line); border-radius: 13px; background: white; }
+    .profile-item span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 9px; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; }
+    .profile-item strong { display: block; overflow-wrap: anywhere; font-size: 12px; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .profile-actions .btn { flex: 1; }
+    .profile-plan-note { margin: 14px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .toast { position: fixed; z-index: 50; right: 22px; bottom: 22px; max-width: min(360px,calc(100% - 44px)); padding: 14px 18px; border: 2px solid var(--ink); border-radius: 15px; background: var(--lime); box-shadow: 4px 4px 0 var(--ink); font-size: 12px; font-weight: 800; opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero { gap: 22px; padding-top: 60px; }
+      .hero-art { transform: scale(.9); }
+      .progress-layout { grid-template-columns: 1fr; gap: 35px; }
+      .progress-copy { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 25px; }
+      .progress-copy .kicker, .progress-copy h2 { grid-column: 1; }
+      .progress-copy p { grid-column: 1; margin: 5px 0 0; }
+      .progress-copy .btn { grid-column: 2; grid-row: 2/4; }
+      .dash { max-width: 680px; width: 100%; margin-inline: auto; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 34px, 540px); }
+      .nav-shell { width: calc(100% - 22px); top: 7px; margin-top: 8px; }
+      .nav { min-height: 58px; padding: 0 9px 0 15px; }
+      .nav-links { display: none; position: absolute; top: 67px; left: 0; right: 0; padding: 15px; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+      .nav-links a:last-child { border-bottom: 0; }
+      .nav-cta { margin-left: auto; padding: 9px 12px; font-size: 11px; }
+      .account-btn { padding: 8px 10px; font-size: 10px; }
+      .menu-toggle { display: flex; width: 38px; height: 38px; }
+      .brand { font-size: 19px; }
+      .hero { grid-template-columns: 1fr; gap: 0; padding: 55px 0 42px; }
+      h1 { max-width: 510px; font-size: clamp(46px,12vw,67px); letter-spacing: -3.4px; }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 370px; margin: 5px -5px 0; transform: scale(.92); transform-origin: center top; }
+      .art-halo { width: 320px; height: 320px; }
+      .score-card { left: 4px; }
+      .streak-card { right: 4px; }
+      .graph-card { right: 0; bottom: 27px; }
+      .sticker { left: 0; bottom: 39px; }
+      .proof-inner { gap: 15px 24px; justify-content: flex-start; }
+      .proof-item { font-size: 10px; }
+      .proof-item span { font-size: 16px; }
+      .section { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-sub { margin-top: 12px; }
+      .paper-grid { grid-template-columns: 1fr; gap: 13px; }
+      .paper-card { min-height: 0; }
+      .filter-area { align-items: flex-start; flex-direction: column; }
+      .filter-tabs { flex-wrap: nowrap; width: calc(100vw - 34px); overflow-x: auto; padding-bottom: 4px; }
+      .filter-pill { flex-shrink: 0; }
+      .progress-copy { display: block; }
+      .progress-copy p { margin: 13px 0 20px; }
+      .dash { gap: 8px; padding: 9px; }
+      .dash-card { padding: 11px; }
+      .dash-num { font-size: 26px; }
+      .price-grid { grid-template-columns: 1fr; gap: 17px; }
+      .price-card.featured { transform: none; margin-top: 8px; }
+      .plan-features { min-height: 0; }
+      .payment-content { padding: 19px; }
+      .payment-options { grid-template-columns: 1fr; }
+      .account-content { padding: 19px; }
+      .account-fields { grid-template-columns: 1fr; }
+      .account-field.full { grid-column: auto; }
+      .practice-content { padding: 19px; }
+      .practice-controls { gap: 6px; }
+      .practice-controls .btn { padding: 9px 10px; font-size: 10px; }
+      .cta-inner { display: block; padding: 27px 24px; }
+      .cta-inner h2 { margin-bottom: 19px; }
+      .cta-inner::after { right: -65px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 27px 20px; }
+      .footer-brand { grid-column: 1/-1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .nav-cta { display: none; }
+      .account-btn { margin-left: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note"><span>✦ Good practice. Real progress.</span> Your comeback arc starts with one question.</div>
+  <div class="nav-shell">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Prep Plus home"><span class="brand-mark">↗</span>prep<em> plus</em></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#papers">Exams</a><a href="#papers">Past papers</a><a href="#tracker">Tracker</a><a href="#pricing">Pricing</a>
+      </div>
+      <a class="btn btn-dark btn-small nav-cta" href="#papers">Start free <span aria-hidden="true">↗</span></a>
+      <button class="account-btn" id="accountButton" type="button">👤 <span>Sign in</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </nav>
+  </div>
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="live-dot"></span> Your study era looks good on you</div>
+        <h1 id="hero-title">Past papers.<br>Your <span class="underline">best era.</span></h1>
+        <p class="hero-copy">The exam prep app that gets you. Try original exam-style papers, see what’s clicking, and turn “I hope I pass” into “I’ve got this.”</p>
+        <div class="hero-actions"><a class="btn btn-dark" href="#papers">Try a free paper <span>↗</span></a><a class="btn btn-lime" href="#pricing">Go Pro · ₹89/mo <span>✦</span></a></div>
+        <p class="hero-footnote"><strong>✓ No credit card. No stress.</strong> Just your first paper, on us.</p>
+      </div>
+      <div class="hero-art" aria-label="A preview of student progress">
+        <div class="art-halo"></div><span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+        <div class="score-card">
+          <div class="score-head">Your latest score <span class="score-avatar">😎</span></div>
+          <div class="score-value">88<small>/100</small></div>
+          <div class="score-gain">↗ 14% glow up since last test</div>
+          <div class="score-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="streak-card">🔥 <strong>12-day streak</strong>you’re on a roll!</div>
+        <div class="graph-card"><div class="graph-title">Accuracy arc <span>+18%</span></div><svg class="graph" viewBox="0 0 190 68" role="img" aria-label="Accuracy trending upward"><path d="M5 57 C28 53 24 39 48 43 S76 51 90 30 S121 43 139 20 S168 27 184 7"></path><circle cx="184" cy="7" r="5"></circle></svg></div>
+        <div class="sticker">no cap, just marks ✨</div>
+      </div>
+    </section>
+    <div class="proof-strip"><div class="wrap proof-inner">
+      <div class="proof-item"><span>🧠</span> Exam-style practice</div><div class="proof-item"><span>📈</span> Progress that makes sense</div><div class="proof-item"><span>⚡</span> Your pace, your rules</div><div class="proof-item"><span>💜</span> Made for the plot twist</div>
+    </div></div>
+    <section class="wrap section" id="papers" aria-labelledby="papers-title">
+      <div class="section-head"><div><div class="kicker">The question bank, but make it ✨</div><h2 id="papers-title">Pick a paper.<br>Make a power move.</h2></div><p class="section-sub">Start with original exam-style sample papers. Answer questions, see your score, and learn from every explanation.</p></div>
+      <div class="filter-area">
+        <div class="filter-tabs" role="group" aria-label="Filter papers by exam category">
+          <button class="filter-pill active" data-category="All" aria-pressed="true">All exams</button>
+          <button class="filter-pill" data-category="Boards" aria-pressed="false">Board exams</button>
+          <button class="filter-pill" data-category="Engineering" aria-pressed="false">Engineering</button>
+          <button class="filter-pill" data-category="Medical" aria-pressed="false">Medical</button>
+          <button class="filter-pill" data-category="Govt" aria-pressed="false">Govt. exams</button>
+        </div>
+        <label class="sr-only" for="yearSelect">Filter by year</label>
+        <select class="year-select" id="yearSelect" aria-label="Filter papers by year"><option value="All">All years ↓</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option></select>
+      </div>
+      <div class="paper-grid" id="paperGrid" aria-live="polite"></div>
+      <div class="center-cta"><a class="btn btn-violet" href="#pricing">Unlock more practice sets <span>↗</span></a></div>
+    </section>
+    <section class="progress-section" id="tracker" aria-labelledby="tracker-title">
+      <div class="wrap section progress-layout">
+        <div class="progress-copy"><div class="kicker">Main character energy 📊</div><h2 id="tracker-title">Your effort,<br>in full color.</h2><p>Not just a score. A whole story of how far you’ve come—and the next tiny step to level up.</p><a class="btn btn-dark" href="#pricing">Track your glow up <span>↗</span></a></div>
+        <div class="dash" aria-label="Example student progress dashboard">
+          <div class="dash-card dark"><div class="dash-label">Papers solved <span>📚</span></div><div class="dash-num">24</div><div class="dash-note">That’s 24 steps closer to ready.</div></div>
+          <div class="dash-card"><div class="dash-label">Current streak <span>✦</span></div><div class="dash-num">12 days</div><div class="dash-note"><span class="mini-streak">🔥 keep it going</span></div></div>
+          <div class="dash-card"><div class="dash-label">The glow-up <span>🎯</span></div><div class="meter-line"><span>Accuracy</span><strong>82%</strong></div><div class="meter"><i style="width:82%"></i></div><div class="meter-line"><span>Average marks</span><strong>76%</strong></div><div class="meter lime"><i style="width:76%"></i></div></div>
+          <div class="dash-card"><div class="dash-label">Subject check-in <span>💡</span></div><div class="subject-list"><div class="subject-row"><span>⚡ Physics</span><span class="subject-status">Locked in</span></div><div class="subject-row"><span>🧪 Chemistry</span><span class="subject-status">Locked in</span></div><div class="subject-row"><span>➗ Maths</span><span class="subject-status weak">Needs work</span></div></div></div>
+          <div class="dash-card" style="grid-column:1/-1"><div class="dash-label">Recent test log <span>Last 7 days</span></div><div class="test-row"><span class="test-icon">⚡</span><span class="test-name">JEE Main · Physics<small>Today, 10:42 am</small></span><span class="test-score">88/100 · +14%</span></div><div class="test-row"><span class="test-icon">🧪</span><span class="test-name">NEET · Chemistry<small>Yesterday</small></span><span class="test-score">76/100 · +8%</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section" id="pricing" aria-labelledby="pricing-title">
+      <div class="pricing-head"><div class="kicker">Good prep shouldn’t cost a plot twist</div><h2 id="pricing-title">Big goals. Tiny price.</h2><p class="section-sub">No mystery fees. No “contact sales.” Just pick what works for you.</p>
+        <div class="billing-toggle" role="group" aria-label="Choose billing period"><button class="active" data-billing="monthly" aria-pressed="true">Monthly</button><button data-billing="yearly" aria-pressed="false">Yearly <span class="save-tag">save 30%</span></button></div>
+      </div>
+      <div class="price-grid">
+        <article class="price-card"><div class="plan-label">Starter 🌱</div><p class="plan-desc">A little structure goes a long way.</p><div class="price">₹0 <small>/ forever</small></div><div class="price-note">No card. No catch.</div><div class="plan-rule"></div><ul class="plan-features"><li>Starter exam-style practice sets</li><li>Basic score tracking</li><li>See your recent attempts</li></ul><a href="#papers" class="btn">Start for free</a></article>
+        <article class="price-card featured"><span class="best-sticker">✦ Best value</span><div class="plan-label">Pro 🚀</div><p class="plan-desc">For the “I’m actually doing this” era.</p><div class="price" data-month="₹89" data-year="₹62" data-checkout-month="₹89 / month" data-checkout-year="₹749 / year">₹89 <small>/ month</small></div><div class="price-note" data-month-note="Billed monthly. Cancel whenever." data-year-note="₹749 billed yearly. Save ₹319.">Billed monthly. Cancel whenever.</div><div class="plan-rule"></div><ul class="plan-features"><li>All practice sets, every exam</li><li>Detailed step-by-step solutions</li><li>Full analytics &amp; rank tracking</li><li>Spot your strongest next move</li></ul><button class="btn btn-dark plan-action">Get Pro · ₹89/mo</button></article>
+        <article class="price-card"><div class="plan-label">All-in 🎓</div><p class="plan-desc">A whole year of showing up for you.</p><div class="price" data-month="₹229" data-year="₹159" data-checkout-month="₹687 / quarter" data-checkout-year="₹1,899 / year">₹229 <small>/ month</small></div><div class="price-note" data-month-note="₹687 per quarter. Cancel anytime." data-year-note="₹1,899 billed yearly. Save ₹849.">₹687 per quarter. Cancel anytime.</div><div class="plan-rule"></div><ul class="plan-features"><li>Everything in Pro</li><li>Quarterly &amp; yearly saver options</li><li>Priority doubt support</li><li>One year to make it count</li></ul><button class="btn plan-action">Choose All-in</button></article>
+      </div>
+      <p class="pricing-note">Pay your way: UPI · BHIM · Net banking · Cards · Wallets</p>
+    </section>
+    <section class="wrap cta-band"><div class="cta-inner"><h2>One paper today.<br>A whole new confidence tomorrow.</h2><a href="#papers" class="btn btn-lime">Find your first paper ↗</a></div></section>
+  </main>
+  <footer>
+    <div class="wrap"><div class="footer-grid">
+      <div class="footer-brand"><a class="brand" href="#"><span class="brand-mark">↗</span>prep<em> plus</em></a><p>Less “I should study.” More “look what I just did.” You’ve got this.</p></div>
+      <div><div class="footer-title">Explore</div><div class="footer-links"><a href="#papers">Past papers</a><a href="#tracker">Progress tracker</a><a href="#pricing">Pricing</a><a href="#papers">How it works</a></div></div>
+      <div><div class="footer-title">Your exams</div><div class="footer-links"><a href="#papers">Board exams</a><a href="#papers">JEE &amp; engineering</a><a href="#papers">NEET &amp; medical</a><a href="#papers">Govt. exams</a></div></div>
+      <div><div class="footer-title">We’re real people</div><div class="footer-links"><a href="mailto:hello@prepplus.in">hello@prepplus.in</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram ↗</a><a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube ↗</a><a href="https://x.com" target="_blank" rel="noreferrer">X / Twitter ↗</a></div></div>
+    </div><div class="footer-bottom"><span>© 2025 Prep Plus. Made for your next big thing.</span><span>Made with 💜 and a suspicious amount of chai.</span></div></div>
+  </footer>
+  <dialog class="practice-dialog" id="practiceDialog" aria-labelledby="practiceTitle">
+    <div class="practice-content">
+      <div class="practice-head">
+        <div><h2 id="practiceTitle">Practice paper</h2><p id="practiceSubtitle">Original Prep Plus sample · Not an official past paper</p></div>
+        <button class="dialog-close" id="closePractice" aria-label="Close practice paper">×</button>
+      </div>
+      <div id="questionView">
+        <div class="practice-progress" aria-hidden="true"><i id="practiceProgress"></i></div>
+        <div id="questionContent" aria-live="polite"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+        <div class="practice-controls">
+          <button class="btn" id="previousQuestion" type="button">← Previous</button>
+          <span class="question-count" id="questionCount"></span>
+          <button class="btn btn-dark" id="nextQuestion" type="button">Next →</button>
+          <button class="btn btn-lime" id="submitPaper" type="button" hidden>Submit paper ✓</button>
+        </div>
+      </div>
+      <div id="practiceResults" hidden>
+        <div class="result-score"><strong id="scoreValue"></strong><span id="scoreMessage"></span></div>
+        <div class="result-review" id="resultReview"></div>
+        <div class="result-actions"><button class="btn btn-dark" id="retryPaper" type="button">Try again ↻</button><button class="btn" id="finishPaper" type="button">Done</button></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentTitle">
+    <div class="payment-content">
+      <div class="payment-head">
+        <div><h2 id="paymentTitle">Pick a way to pay</h2><p>Choose your usual checkout method. Easy.</p></div>
+        <button class="dialog-close" id="closePayment" aria-label="Close payment options">×</button>
+      </div>
+      <div class="checkout-summary"><span id="checkoutPlan">Pro</span><strong id="checkoutAmount">₹89 / month</strong></div>
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="payment-label">Payment method</legend>
+        <div class="payment-options">
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="upi" checked><span>📲</span> UPI apps</label>
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="bhim"><span>🇮🇳</span> BHIM UPI</label>
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="netbanking"><span>🏦</span> Net banking</label>
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="card"><span>💳</span> Debit / credit card</label>
+          <label class="payment-option"><input type="radio" name="paymentMethod" value="wallet"><span>👛</span> Digital wallets</label>
+        </div>
+      </fieldset>
+      <div class="payment-detail" id="paymentDetail" aria-live="polite"></div>
+      <p class="payment-warning">Demo checkout only: no payment details are collected and no money is charged. Connect a payment provider to accept real payments.</p>
+      <button class="btn btn-dark payment-continue" id="continuePayment">Confirm method (demo) ↗</button>
+      <p class="payment-feedback" id="paymentFeedback" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountTitle">
+    <div class="account-content">
+      <div class="account-head">
+        <div><h2 id="accountTitle">Your Prep Plus account</h2><p id="accountSubtitle">Sign in or make your student profile.</p></div>
+        <button class="dialog-close" id="closeAccount" aria-label="Close account">×</button>
+      </div>
+      <div class="account-tabs" role="tablist" aria-label="Account options" id="accountTabs">
+        <button type="button" class="active" id="signInTab" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" id="registerTab" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <div class="oauth-buttons">
+        <button class="oauth-button" type="button" data-oauth-provider="Google"><span class="oauth-icon">G</span> Continue with Google</button>
+        <button class="oauth-button" type="button" data-oauth-provider="Apple"><span class="oauth-icon">●</span> Continue with Apple</button>
+      </div>
+      <div class="oauth-divider">or use email</div>
+      <p class="account-feedback" id="providerFeedback" role="status" aria-live="polite"></p>
+      <form class="account-form" id="signInForm">
+        <label class="account-field full" for="signInEmail">Email address<input id="signInEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <p class="account-feedback" id="signInFeedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-dark" type="submit">Sign in to your profile ↗</button>
+      </form>
+      <form class="account-form" id="registerForm" hidden>
+        <div class="account-fields">
+          <label class="account-field full" for="registerName">Full name<input id="registerName" name="name" autocomplete="name" placeholder="Your name" required></label>
+          <label class="account-field" for="registerAge">Age<input id="registerAge" name="age" type="number" min="13" max="100" inputmode="numeric" placeholder="Age" required></label>
+          <label class="account-field" for="registerMobile">Mobile number<input id="registerMobile" name="mobile" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
+          <label class="account-field full" for="registerEmail">Email address<input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label class="account-field full" for="registerExam">Exam you're preparing for
+            <select id="registerExam" name="exam" required><option value="" selected disabled>Choose your exam</option><option>CBSE Board Exams</option><option>JEE Main / Advanced</option><option>NEET UG</option><option>UPSC</option><option>SSC / Government exams</option><option>Other competitive exam</option></select>
+          </label>
+        </div>
+        <p class="account-feedback" id="registerFeedback" role="status" aria-live="polite"></p>
+        <button class="btn btn-dark" type="submit">Save profile &amp; sign in ↗</button>
+      </form>
+      <p class="account-notice">Prototype account: profile details stay in this browser. Email sign-in does not verify identity. Google and Apple buttons need OAuth credentials and a server callback before they can authenticate anyone.</p>
+    </div>
+  </dialog>
+  <dialog class="account-dialog" id="profileDialog" aria-labelledby="profileTitle">
+    <div class="account-content">
+      <div class="account-head">
+        <div><h2 id="profileTitle">Your student profile</h2><p>Your prep details, all in one place.</p></div>
+        <button class="dialog-close" id="closeProfile" aria-label="Close profile">×</button>
+      </div>
+      <div id="profileView">
+        <div class="profile-grid">
+          <div class="profile-item"><span>Name</span><strong id="profileName"></strong></div>
+          <div class="profile-item"><span>Age</span><strong id="profileAge"></strong></div>
+          <div class="profile-item"><span>Email</span><strong id="profileEmail"></strong></div>
+          <div class="profile-item"><span>Mobile</span><strong id="profileMobile"></strong></div>
+          <div class="profile-item"><span>Preparing for</span><strong id="profileExam"></strong></div>
+          <div class="profile-item"><span>Current plan</span><strong id="profilePlan"></strong></div>
+          <div class="profile-item"><span>Plan activated</span><strong id="profileActivated"></strong></div>
+          <div class="profile-item"><span>Plan deactivates</span><strong id="profileDeactivated"></strong></div>
+        </div>
+        <div class="profile-actions"><button class="btn btn-lime" id="editProfile" type="button">Edit profile</button><button class="btn" id="signOut" type="button">Sign out</button></div>
+        <p class="profile-plan-note">Paid plan dates appear here after a real payment is confirmed. Demo checkout does not activate or deactivate subscriptions.</p>
+      </div>
+      <form class="account-form" id="editProfileForm" hidden>
+        <div class="account-fields">
+          <label class="account-field full" for="editName">Full name<input id="editName" name="name" required></label>
+          <label class="account-field" for="editAge">Age<input id="editAge" name="age" type="number" min="13" max="100" required></label>
+          <label class="account-field" for="editMobile">Mobile number<input id="editMobile" name="mobile" type="tel" required></label>
+          <label class="account-field full" for="editExam">Exam you're preparing for
+            <select id="editExam" name="exam" required><option>CBSE Board Exams</option><option>JEE Main / Advanced</option><option>NEET UG</option><option>UPSC</option><option>SSC / Government exams</option><option>Other competitive exam</option></select>
+          </label>
+        </div>
+        <p class="account-feedback" id="editFeedback" role="status" aria-live="polite"></p>
+        <div class="profile-actions"><button class="btn btn-dark" type="submit">Save changes</button><button class="btn" id="cancelEdit" type="button">Cancel</button></div>
+      </form>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const papers = [
+      { id: "jee-main-physics", title: "JEE Main", subtitle: "Physics · Sample set", category: "Engineering", year: 2025, time: "15 min", difficulty: "Spicy", icon: "⚡", pro: false },
+      { id: "cbse-12-math", title: "CBSE Class 12", subtitle: "Mathematics · Sample set", category: "Boards", year: 2024, time: "15 min", difficulty: "Just right", icon: "📐", pro: false },
+      { id: "neet-biology", title: "NEET UG", subtitle: "Biology · Sample set", category: "Medical", year: 2024, time: "15 min", difficulty: "Spicy", icon: "🧬", pro: true },
+      { id: "upsc-general", title: "UPSC Prelims", subtitle: "General Studies · Sample set", category: "Govt", year: 2023, time: "15 min", difficulty: "Boss level", icon: "🏛️", pro: true },
+      { id: "cbse-10-science", title: "CBSE Class 10", subtitle: "Science · Sample set", category: "Boards", year: 2025, time: "15 min", difficulty: "Just right", icon: "🔭", pro: false },
+      { id: "jee-advanced-chem", title: "JEE Advanced", subtitle: "Chemistry · Sample set", category: "Engineering", year: 2022, time: "15 min", difficulty: "Boss level", icon: "🧪", pro: true },
+      { id: "neet-physics", title: "NEET UG", subtitle: "Physics · Sample set", category: "Medical", year: 2023, time: "15 min", difficulty: "Spicy", icon: "🩺", pro: false },
+      { id: "ssc-cgl-quant", title: "SSC CGL", subtitle: "Quantitative aptitude · Sample set", category: "Govt", year: 2024, time: "15 min", difficulty: "Just right", icon: "📊", pro: false },
+      { id: "cbse-12-physics", title: "CBSE Class 12", subtitle: "Physics · Sample set", category: "Boards", year: 2023, time: "15 min", difficulty: "Spicy", icon: "🪐", pro: true }
+    ];
+    const practicePapers = {
+      "jee-main-physics": {
+        title: "JEE Main Sample · Physics",
+        questions: [
+          { prompt: "Two resistors of 2 Ω and 3 Ω are connected in series. What is their equivalent resistance?", options: ["1 Ω", "5 Ω", "6 Ω", "2.5 Ω"], answer: 1, explanation: "Resistances in series add: 2 Ω + 3 Ω = 5 Ω." },
+          { prompt: "A 10 V battery is connected across a 5 Ω resistor. What current flows?", options: ["0.5 A", "2 A", "5 A", "50 A"], answer: 1, explanation: "Ohm’s law gives I = V/R = 10/5 = 2 A." },
+          { prompt: "A net force of 10 N acts on a 2 kg object. What is its acceleration?", options: ["5 m/s²", "10 m/s²", "20 m/s²", "0.2 m/s²"], answer: 0, explanation: "Newton’s second law gives a = F/m = 10/2 = 5 m/s²." },
+          { prompt: "What is the kinetic energy of a 2 kg ball moving at 3 m/s?", options: ["6 J", "9 J", "18 J", "3 J"], answer: 1, explanation: "Kinetic energy is ½mv² = ½ × 2 × 3² = 9 J." },
+          { prompt: "Light has frequency 6 × 10¹⁴ Hz. Using c = 3 × 10⁸ m/s, what is its wavelength?", options: ["5 × 10⁻⁷ m", "2 × 10⁶ m", "1.8 × 10²³ m", "5 × 10⁷ m"], answer: 0, explanation: "Wavelength λ = c/f = (3 × 10⁸)/(6 × 10¹⁴) = 5 × 10⁻⁷ m." }
+        ]
+      },
+      "cbse-12-math": {
+        title: "CBSE Class 12 Sample · Mathematics",
+        questions: [
+          { prompt: "What are the roots of x² − 5x + 6 = 0?", options: ["1 and 6", "2 and 3", "−2 and −3", "−1 and −6"], answer: 1, explanation: "Factor the expression: (x − 2)(x − 3) = 0, so x = 2 or x = 3." },
+          { prompt: "An arithmetic progression begins 3, 7, 11, ... What is its fifth term?", options: ["15", "17", "19", "23"], answer: 2, explanation: "The common difference is 4. The fifth term is 3 + 4 × 4 = 19." },
+          { prompt: "What is sin 30°?", options: ["0", "1/2", "√3/2", "1"], answer: 1, explanation: "The standard trigonometric value is sin 30° = 1/2." },
+          { prompt: "What is the mean of 4, 6, 8, and 10?", options: ["6", "7", "8", "28"], answer: 1, explanation: "Add the values and divide by four: (4 + 6 + 8 + 10)/4 = 7." },
+          { prompt: "A right triangle has legs of length 6 cm and 8 cm. How long is its hypotenuse?", options: ["9 cm", "10 cm", "12 cm", "14 cm"], answer: 1, explanation: "By Pythagoras, c = √(6² + 8²) = √100 = 10 cm." }
+        ]
+      },
+      "cbse-10-science": {
+        title: "CBSE Class 10 Sample · Science",
+        questions: [
+          { prompt: "In which cell structure does photosynthesis mainly take place?", options: ["Nucleus", "Chloroplast", "Mitochondrion", "Ribosome"], answer: 1, explanation: "Chloroplasts contain chlorophyll and are the main site of photosynthesis in plant cells." },
+          { prompt: "A 3 kg object accelerates at 2 m/s². What net force acts on it?", options: ["1.5 N", "5 N", "6 N", "12 N"], answer: 2, explanation: "Using F = ma, the force is 3 × 2 = 6 N." },
+          { prompt: "What happens to blue litmus paper in an acidic solution?", options: ["It turns red", "It turns green", "It stays blue", "It becomes colorless"], answer: 0, explanation: "Acids turn blue litmus red." },
+          { prompt: "A cyclist travels 100 m in 20 seconds. What is the average speed?", options: ["2 m/s", "5 m/s", "20 m/s", "80 m/s"], answer: 1, explanation: "Average speed = distance/time = 100/20 = 5 m/s." },
+          { prompt: "Which gas is a major contributor to the enhanced greenhouse effect from human activities?", options: ["Oxygen", "Carbon dioxide", "Argon", "Neon"], answer: 1, explanation: "Carbon dioxide from activities such as burning fossil fuels is a major greenhouse gas." }
+        ]
+      },
+      "neet-physics": {
+        title: "NEET Sample · Physics",
+        questions: [
+          { prompt: "A 4 Ω resistor is connected to a 12 V source. What current flows through it?", options: ["2 A", "3 A", "4 A", "48 A"], answer: 1, explanation: "By Ohm’s law, I = V/R = 12/4 = 3 A." },
+          { prompt: "An object is placed beyond the focal point of a convex lens. What kind of image is formed?", options: ["Virtual and upright", "Real and inverted", "Always same size", "No image"], answer: 1, explanation: "For an object beyond the focal point, a convex lens forms a real, inverted image." },
+          { prompt: "What is the time period of a 50 Hz oscillation?", options: ["50 s", "0.2 s", "0.02 s", "2 s"], answer: 2, explanation: "The period T = 1/f = 1/50 = 0.02 s." },
+          { prompt: "A constant force of 10 N moves an object 3 m in the direction of the force. How much work is done?", options: ["13 J", "30 J", "3.3 J", "0 J"], answer: 1, explanation: "Work = force × displacement = 10 × 3 = 30 J." },
+          { prompt: "Take g = 10 m/s². What gravitational potential energy does a 2 kg object gain when lifted 5 m?", options: ["25 J", "50 J", "100 J", "200 J"], answer: 2, explanation: "Potential energy mgh = 2 × 10 × 5 = 100 J." }
+        ]
+      },
+      "ssc-cgl-quant": {
+        title: "SSC CGL Sample · Quantitative Aptitude",
+        questions: [
+          { prompt: "What is 15% of 200?", options: ["15", "20", "30", "35"], answer: 2, explanation: "15% of 200 = 0.15 × 200 = 30." },
+          { prompt: "What is the average of 8, 12, and 16?", options: ["10", "12", "14", "36"], answer: 1, explanation: "The average is (8 + 12 + 16)/3 = 12." },
+          { prompt: "Two amounts are in the ratio 2:3 and add up to 25. What are the amounts?", options: ["5 and 20", "10 and 15", "12 and 13", "8 and 17"], answer: 1, explanation: "There are 5 total parts, so each part is 25/5 = 5. The amounts are 10 and 15." },
+          { prompt: "What simple interest is earned on ₹1,000 at 5% per year for 2 years?", options: ["₹50", "₹100", "₹150", "₹200"], answer: 1, explanation: "Simple interest = principal × rate × time / 100 = 1000 × 5 × 2 / 100 = ₹100." },
+          { prompt: "A bus travels 120 km in 2 hours. What is its average speed?", options: ["40 km/h", "50 km/h", "60 km/h", "240 km/h"], answer: 2, explanation: "Average speed = distance/time = 120/2 = 60 km/h." }
+        ]
+      }
+    };
+    let activeCategory = "All";
+    let activeYear = "All";
+    const grid = document.getElementById("paperGrid");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    const practiceDialog = document.getElementById("practiceDialog");
+    let activePractice;
+    let activeQuestion = 0;
+    let practiceAnswers = [];
+    function renderPracticeQuestion() {
+      const question = activePractice.questions[activeQuestion];
+      document.getElementById("questionContent").innerHTML = `<div class="question-number">Question ${activeQuestion + 1}</div><h3 class="practice-question">${question.prompt}</h3><div class="answer-options">${question.options.map((option, index) => `<label class="answer-option"><input type="radio" name="practiceAnswer" value="${index}" ${practiceAnswers[activeQuestion] === index ? "checked" : ""}><span>${option}</span></label>`).join("")}</div>`;
+      document.getElementById("questionCount").textContent = `${activeQuestion + 1} of ${activePractice.questions.length}`;
+      document.getElementById("practiceProgress").style.width = `${((activeQuestion + 1) / activePractice.questions.length) * 100}%`;
+      document.getElementById("previousQuestion").disabled = activeQuestion === 0;
+      document.getElementById("nextQuestion").hidden = activeQuestion === activePractice.questions.length - 1;
+      document.getElementById("submitPaper").hidden = activeQuestion !== activePractice.questions.length - 1;
+      document.getElementById("quizFeedback").textContent = "";
+      document.querySelectorAll('input[name="practiceAnswer"]').forEach(input => input.addEventListener("change", () => {
+        practiceAnswers[activeQuestion] = Number(input.value);
+      }));
+    }
+    function startPractice(paperId) {
+      activePractice = practicePapers[paperId];
+      if (!activePractice) {
+        showToast("This practice paper is coming soon ✨");
+        return;
+      }
+      activeQuestion = 0;
+      practiceAnswers = Array(activePractice.questions.length).fill(null);
+      document.getElementById("practiceTitle").textContent = activePractice.title;
+      document.getElementById("questionView").hidden = false;
+      document.getElementById("practiceResults").hidden = true;
+      renderPracticeQuestion();
+      practiceDialog.showModal();
+    }
+    function finishPractice() {
+      const total = activePractice.questions.length;
+      const score = activePractice.questions.reduce((sum, question, index) => sum + (practiceAnswers[index] === question.answer ? 1 : 0), 0);
+      document.getElementById("scoreValue").textContent = `${score}/${total}`;
+      document.getElementById("scoreMessage").textContent = `${Math.round(score / total * 100)}% correct · Every rep counts!`;
+      document.getElementById("resultReview").innerHTML = activePractice.questions.map((question, index) => {
+        const isCorrect = practiceAnswers[index] === question.answer;
+        const chosen = practiceAnswers[index] === null ? "Not answered" : question.options[practiceAnswers[index]];
+        return `<article class="review-item ${isCorrect ? "correct" : "incorrect"}"><strong>${index + 1}. ${question.prompt}</strong><p>Your answer: ${chosen}<br>Correct answer: ${question.options[question.answer]}<br>${question.explanation}</p></article>`;
+      }).join("");
+      document.getElementById("questionView").hidden = true;
+      document.getElementById("practiceResults").hidden = false;
+    }
+    document.getElementById("previousQuestion").addEventListener("click", () => {
+      if (activeQuestion > 0) { activeQuestion--; renderPracticeQuestion(); }
+    });
+    document.getElementById("nextQuestion").addEventListener("click", () => {
+      if (activeQuestion < activePractice.questions.length - 1) { activeQuestion++; renderPracticeQuestion(); }
+    });
+    document.getElementById("submitPaper").addEventListener("click", finishPractice);
+    document.getElementById("retryPaper").addEventListener("click", () => startPractice(papers.find(paper => practicePapers[paper.id] === activePractice).id));
+    document.getElementById("finishPaper").addEventListener("click", () => practiceDialog.close());
+    document.getElementById("closePractice").addEventListener("click", () => practiceDialog.close());
+    function renderPapers() {
+      const visible = papers.filter(p => (activeCategory === "All" || p.category === activeCategory) && (activeYear === "All" || String(p.year) === activeYear));
+      grid.innerHTML = visible.length ? visible.map(p => `<article class="paper-card"><div class="paper-top"><span class="exam-icon">${p.icon}</span><span class="paper-badge ${p.pro ? "pro" : ""}">${p.pro ? "PRO 🔒" : "FREE ✨"}</span></div><h3>${p.title}</h3><p class="paper-subtitle">${p.subtitle} · ${p.year}</p><div class="paper-meta"><span>◷ ${p.time}</span><span>✳ ${p.difficulty}</span></div><div class="paper-bottom"><span class="difficulty">${p.category}</span><button class="solve-link" data-paper-id="${p.id}" data-title="${p.title}" data-pro="${p.pro}">${p.pro ? "Unlock paper →" : "Solve now →"}</button></div></article>`).join("") : `<div class="no-results">No papers in this combo just yet. Try another filter ✨</div>`;
+      grid.querySelectorAll(".solve-link").forEach(button => button.addEventListener("click", () => {
+        if (button.dataset.pro === "true") {
+          showToast("This one’s Pro 🔒 Go Pro to unlock this paper!");
+        } else {
+          startPractice(button.dataset.paperId);
+        }
+      }));
+    }
+    document.querySelectorAll(".filter-pill").forEach(button => button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+      document.querySelectorAll(".filter-pill").forEach(pill => {
+        const selected = pill === button;
+        pill.classList.toggle("active", selected);
+        pill.setAttribute("aria-pressed", selected);
+      });
+      renderPapers();
+    }));
+    document.getElementById("yearSelect").addEventListener("change", event => {
+      activeYear = event.target.value;
+      renderPapers();
+    });
+    const billingButtons = document.querySelectorAll("[data-billing]");
+    billingButtons.forEach(button => button.addEventListener("click", () => {
+      const yearly = button.dataset.billing === "yearly";
+      billingButtons.forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", selected);
+      });
+      document.querySelectorAll(".price[data-month]").forEach(price => {
+        price.innerHTML = yearly ? `${price.dataset.year} <small>/ month</small>` : `${price.dataset.month} <small>/ month</small>`;
+      });
+      document.querySelectorAll(".price-note[data-month-note]").forEach(note => note.textContent = yearly ? note.dataset.yearNote : note.dataset.monthNote);
+      document.querySelector(".featured .plan-action").textContent = yearly ? "Get Pro · ₹749/yr" : "Get Pro · ₹89/mo";
+    }));
+    const paymentDialog = document.getElementById("paymentDialog");
+    const paymentDetails = {
+      upi: { title: "UPI apps", copy: "Pay using any supported UPI app. Your UPI PIN stays inside your chosen app.", brands: ["Google Pay", "PhonePe", "Paytm", "Amazon Pay"] },
+      bhim: { title: "BHIM UPI", copy: "Use BHIM to approve a UPI collect request from your bank account.", brands: ["BHIM", "UPI"] },
+      netbanking: { title: "Net banking", copy: "Choose your bank in the secure payment provider flow. Popular banks are supported.", brands: ["SBI", "HDFC", "ICICI", "Axis", "Kotak"] },
+      card: { title: "Debit / credit card", copy: "Pay with a supported Indian debit or credit card through the secure provider.", brands: ["RuPay", "Visa", "Mastercard", "Amex"] },
+      wallet: { title: "Digital wallets", copy: "Use a supported wallet balance at checkout.", brands: ["Paytm", "Amazon Pay", "Mobikwik"] }
+    };
+    function updatePaymentDetail(method) {
+      const detail = paymentDetails[method];
+      document.getElementById("paymentDetail").innerHTML = `<strong>${detail.title}</strong><p>${detail.copy}</p><div class="payment-brands">${detail.brands.map(brand => `<span>${brand}</span>`).join("")}</div>`;
+    }
+    document.querySelectorAll(".plan-action").forEach(button => button.addEventListener("click", () => {
+      const card = button.closest(".price-card");
+      document.getElementById("checkoutPlan").textContent = card.querySelector(".plan-label").textContent;
+      const selectedPrice = card.querySelector(".price");
+      const billing = document.querySelector("[data-billing].active").dataset.billing;
+      document.getElementById("checkoutAmount").textContent = selectedPrice.dataset[`checkout${billing === "yearly" ? "Year" : "Month"}`];
+      document.querySelector('input[name="paymentMethod"][value="upi"]').checked = true;
+      document.getElementById("paymentFeedback").textContent = "";
+      updatePaymentDetail("upi");
+      paymentDialog.showModal();
+    }));
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(input => input.addEventListener("change", () => updatePaymentDetail(input.value)));
+    document.getElementById("closePayment").addEventListener("click", () => paymentDialog.close());
+    document.getElementById("continuePayment").addEventListener("click", () => {
+      const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked');
+      const methodName = paymentDetails[selectedMethod.value].title;
+      document.getElementById("paymentFeedback").textContent = `${methodName} selected. Demo only—real payments aren't active yet.`;
+    });
+    const accountsKey = "prepplus.demo.accounts";
+    const sessionKey = "prepplus.demo.session";
+    if (!localStorage.getItem(accountsKey) && localStorage.getItem("preppulse.demo.accounts")) {
+      localStorage.setItem(accountsKey, localStorage.getItem("preppulse.demo.accounts"));
+    }
+    if (!localStorage.getItem(sessionKey) && localStorage.getItem("preppulse.demo.session")) {
+      localStorage.setItem(sessionKey, localStorage.getItem("preppulse.demo.session"));
+    }
+    const accounts = JSON.parse(localStorage.getItem(accountsKey) || "{}");
+    const accountButton = document.getElementById("accountButton");
+    const accountDialog = document.getElementById("accountDialog");
+    const profileDialog = document.getElementById("profileDialog");
+    function currentProfile() {
+      const email = localStorage.getItem(sessionKey);
+      return email ? accounts[email] : null;
+    }
+    function saveAccounts() {
+      localStorage.setItem(accountsKey, JSON.stringify(accounts));
+    }
+    function updateAccountButton() {
+      const profile = currentProfile();
+      accountButton.querySelector("span").textContent = profile ? "My profile" : "Sign in";
+      accountButton.setAttribute("aria-label", profile ? "Open my profile" : "Sign in or create an account");
+    }
+    function setAccountMode(mode) {
+      const registering = mode === "register";
+      document.getElementById("registerForm").hidden = !registering;
+      document.getElementById("signInForm").hidden = registering;
+      document.getElementById("registerTab").classList.toggle("active", registering);
+      document.getElementById("signInTab").classList.toggle("active", !registering);
+      document.getElementById("registerTab").setAttribute("aria-selected", registering);
+      document.getElementById("signInTab").setAttribute("aria-selected", !registering);
+      document.getElementById("accountTitle").textContent = registering ? "Make your study profile" : "Welcome back";
+      document.getElementById("accountSubtitle").textContent = registering ? "A few details and you’re in your prep era." : "Sign in to pick up where you left off.";
+      document.getElementById("registerFeedback").textContent = "";
+      document.getElementById("signInFeedback").textContent = "";
+      document.getElementById("providerFeedback").textContent = "";
+    }
+    function openProfile() {
+      const profile = currentProfile();
+      if (!profile) return;
+      const formatDate = value => value === "No expiry" ? value : new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(`${value}T00:00:00`));
+      document.getElementById("profileName").textContent = profile.name;
+      document.getElementById("profileAge").textContent = `${profile.age} years`;
+      document.getElementById("profileEmail").textContent = profile.email;
+      document.getElementById("profileMobile").textContent = profile.mobile;
+      document.getElementById("profileExam").textContent = profile.exam;
+      document.getElementById("profilePlan").textContent = profile.currentPlan;
+      document.getElementById("profileActivated").textContent = formatDate(profile.planActivationDate);
+      document.getElementById("profileDeactivated").textContent = formatDate(profile.planDeactivationDate);
+      document.getElementById("profileView").hidden = false;
+      document.getElementById("editProfileForm").hidden = true;
+      profileDialog.showModal();
+    }
+    accountButton.addEventListener("click", () => {
+      if (currentProfile()) {
+        openProfile();
+      } else {
+        setAccountMode("signin");
+        accountDialog.showModal();
+      }
+    });
+    document.getElementById("signInTab").addEventListener("click", () => setAccountMode("signin"));
+    document.getElementById("registerTab").addEventListener("click", () => setAccountMode("register"));
+    document.querySelectorAll("[data-oauth-provider]").forEach(button => button.addEventListener("click", () => {
+      document.getElementById("providerFeedback").textContent = `${button.dataset.oauthProvider} sign-in needs OAuth credentials and a server callback before it can be enabled.`;
+    }));
+    document.getElementById("closeAccount").addEventListener("click", () => accountDialog.close());
+    document.getElementById("closeProfile").addEventListener("click", () => profileDialog.close());
+    document.getElementById("signInForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const email = document.getElementById("signInEmail").value.trim().toLowerCase();
+      if (!accounts[email]) {
+        document.getElementById("signInFeedback").textContent = "No demo profile found for that email. Create an account first.";
+        return;
+      }
+      localStorage.setItem(sessionKey, email);
+      updateAccountButton();
+      accountDialog.close();
+      event.currentTarget.reset();
+      showToast(`Welcome back, ${accounts[email].name.split(" ")[0]}! ✨`);
+    });
+    document.getElementById("registerForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const email = data.get("email").trim().toLowerCase();
+      if (accounts[email]) {
+        document.getElementById("registerFeedback").textContent = "That email already has a profile. Sign in instead.";
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      accounts[email] = {
+        name: data.get("name").trim(),
+        age: data.get("age"),
+        email,
+        mobile: data.get("mobile").trim(),
+        exam: data.get("exam"),
+        currentPlan: "Starter (Free)",
+        planActivationDate: today,
+        planDeactivationDate: "No expiry"
+      };
+      saveAccounts();
+      updateAccountButton();
+      event.currentTarget.reset();
+      setAccountMode("signin");
+      document.getElementById("signInEmail").value = email;
+      document.getElementById("signInFeedback").textContent = "Profile saved on this browser. Sign in with your email to continue.";
+    });
+    document.getElementById("editProfile").addEventListener("click", () => {
+      const profile = currentProfile();
+      if (!profile) return;
+      document.getElementById("editName").value = profile.name;
+      document.getElementById("editAge").value = profile.age;
+      document.getElementById("editMobile").value = profile.mobile;
+      document.getElementById("editExam").value = profile.exam;
+      document.getElementById("editFeedback").textContent = "";
+      document.getElementById("profileView").hidden = true;
+      document.getElementById("editProfileForm").hidden = false;
+    });
+    document.getElementById("cancelEdit").addEventListener("click", () => {
+      document.getElementById("profileView").hidden = false;
+      document.getElementById("editProfileForm").hidden = true;
+    });
+    document.getElementById("editProfileForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const profile = currentProfile();
+      if (!profile) return;
+      profile.name = data.get("name").trim();
+      profile.age = data.get("age");
+      profile.mobile = data.get("mobile").trim();
+      profile.exam = data.get("exam");
+      saveAccounts();
+      openProfile();
+      showToast("Profile updated. Keep showing up for you 💜");
+    });
+    document.getElementById("signOut").addEventListener("click", () => {
+      localStorage.removeItem(sessionKey);
+      updateAccountButton();
+      profileDialog.close();
+      showToast("Signed out. Catch you next study sesh! 👋");
+    });
+    updateAccountButton();
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", open);
+      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuToggle.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+      menuToggle.textContent = "☰";
+    }));
+    renderPapers();
+  </script>
+</body>
+</html>
